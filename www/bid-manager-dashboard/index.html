@@ -1,0 +1,41 @@
+{% extends "templates/base.html" %}
+
+{% block title %}Bid Manager Dashboard – Timeline AI{% endblock %}
+
+{% block page_content %}
+<div class="container mt-4">
+  <h2>🚀 Bid Manager Dashboard – Timeline AI</h2>
+  <p>Time remaining for internal milestones (auto-calculated)</p>
+
+  {% if tenders %}
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover">
+      <thead class="thead-dark">
+        <tr>
+          <th>Tender</th>
+          <th>Title</th>
+          <th>Time to Submit</th>
+          <th>Draft Due</th>
+          <th>Review Due</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in tenders %}
+        <tr class="{% if 'Overdue' in t.time_to_submit %}table-danger{% elif 'h' in t.time_to_submit and t.time_to_submit.split('h')[0]|int < 24 %}table-warning{% endif %}">
+          <td><a href="/app/public-tender/{{ t.tender_id }}">{{ t.tender_id }}</a></td>
+          <td>{{ t.title }}</td>
+          <td><strong>{{ t.time_to_submit }}</strong></td>
+          <td>{{ t.time_to_draft }}</td>
+          <td>{{ t.time_to_review }}</td>
+          <td>{{ t.status }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="alert alert-info">No active tenders found.</div>
+  {% endif %}
+</div>
+{% endblock %}
